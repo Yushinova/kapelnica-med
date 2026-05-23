@@ -1,0 +1,397 @@
+// ========== ПЕРЕМЕННЫЕ ==========
+$primary: #007844;
+$primary-light: #78D864;
+$primary-dark: #004728;
+$bg-light: #EEF8EE;
+$border-color: #DFEDE0;
+$text-dark: #3D5B4E;
+$text-green: #007844;
+$white: #FFFFFF;
+$black: #000000;
+
+// ========== МИКСИНЫ ==========
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+// ========== ХЭДЕР ==========
+.header {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 172px;
+    background: $white;
+    border-bottom: 1px solid $border-color;
+    max-width: 100%;
+}
+
+.header-div {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    max-width: 1720px;
+    width: 95%;
+    height: 132px;
+    padding: 0;
+    gap: 16px;
+    align-items: center;
+}
+
+.grid-row {
+    width: 100%;
+    height: 100%;
+    @include flex-between;
+    flex-direction: row;
+}
+
+.grid-row-left {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 100%;
+}
+
+.grid-row-right {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+// ========== ЛОГОТИП ==========
+.logo-div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    margin-right: 20px;
+}
+
+.logo-icon {
+    flex-shrink: 0;
+    
+    img {
+        width: 52.5px;
+        height: 52.5px;
+        display: block;
+    }
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.logo-title {
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    font-size: 31px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: $primary;
+}
+
+.logo-subtitle {
+    font-family: 'Manrope', sans-serif;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: $text-dark;
+}
+
+// ========== ИНФОРМАЦИОННЫЙ БЛОК ==========
+.header-info {
+    display: flex;
+    border: 1px solid $bg-light;
+    border-radius: 16px;
+    justify-content: space-around;
+    align-items: center;
+    width: 862px;
+    height: 60px;
+}
+
+.info-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.info-icon {
+    width: auto;
+    height: 20px;
+    flex-shrink: 0;
+    
+    &:hover {
+        filter: brightness(0) saturate(100%) invert(80%) sepia(80%) saturate(600%) hue-rotate(45deg);
+    }
+}
+
+.info-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-label {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    color: $primary;
+    white-space: nowrap;
+}
+
+.info-value {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: $primary;
+    white-space: nowrap;
+}
+
+// ========== РАЗДЕЛИТЕЛИ ==========
+.divider {
+    width: 1px;
+    height: 40px;
+    background: $bg-light;
+}
+
+// ========== СОЦИАЛЬНЫЕ КНОПКИ ==========
+.social-div {
+    display: flex;
+    justify-content: space-around;
+    gap: 8px;
+    padding-left: 15px;
+}
+
+.social-button {
+    @include flex-center;
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    background-color: $bg-light;
+    padding: 0;
+    border: none;
+    
+    &:hover {
+        background-color: $primary;
+        color: $white;
+        
+        .social-icon {
+            filter: brightness(0) invert(1);
+        }
+    }
+    
+    &:active {
+        background-color: #007844CC;
+    }
+}
+
+.social-icon {
+    width: auto;
+    display: block;
+}
+
+// ========== МЕНЮ ==========
+.menu-list {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-btn {
+    background-color: transparent;
+    border: 1px solid rgba(1, 79, 45, 0.2);
+    cursor: pointer;
+    padding: 10px 28px;
+    border-radius: 12px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: $text-dark;
+    transition: all 0.2s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    
+    // Активная кнопка
+    &.active {
+        background-color: $primary-light;
+        color: $white;
+        
+        .dot {
+            display: block;
+        }
+    }
+    
+    // Ховер для неактивных
+    &:hover:not(.active) {
+        background-color: #E1F0E1;
+        border: none;
+    }
+}
+
+// Кружок
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: $white;
+    display: none;
+}
+
+// Стрелка
+.dropdown-arrow {
+    transition: transform 0.2s;
+    margin-left: 4px;
+}
+
+// Выпадающий список
+.dropdown {
+    position: relative;
+    
+    &:hover {
+        .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+        
+        .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+}
+
+.dropdown-menu {
+    box-sizing: border-box;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 500px;
+    background: $white;
+    border: 1px solid $border-color;
+    border-radius: 20px;
+    padding: 8px 0;
+    list-style: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s;
+    z-index: 100;
+}
+
+.dropdown-link {
+    display: block;
+    padding: 12px 30px;
+    color: $primary-dark;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 18px;
+    font-family: 'Manrope', sans-serif;
+    transition: background 0.2s;
+    
+    &:hover {
+        color: $primary;
+    }
+}
+
+// ========== КНОПКИ ЗАПИСИ ==========
+.btn-appointment,
+.btn-home-iv {
+    border-radius: 12px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    padding: 12px 28px;
+}
+
+.btn-appointment {
+    background-color: $bg-light;
+    border: none;
+    margin-right: 15px;
+    
+    &:hover {
+        background-color: $primary;
+        color: $white;
+    }
+    
+    &:active {
+        background-color: #007844CC;
+    }
+}
+
+.btn-home-iv {
+    background-color: $primary;
+    border: none;
+    color: $white;
+    
+    &:hover {
+        background-color: $primary-light;
+    }
+    
+    &:active {
+        background-color: #78D864CC;
+    }
+}
+
+// ========== ПОПАП ==========
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    @include flex-center;
+    z-index: 9999;
+}
+
+.popup {
+    width: 951px;
+    height: 493px;
+    background: $primary;
+    border-radius: 30px;
+    position: relative;
+}
+
+.popup-close {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    color: $white;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 32px;
+    height: 32px;
+    @include flex-center;
+    
+    &:hover {
+        opacity: 0.7;
+        transform: scale(1.1);
+    }
+}
+
+.popup-content {
+    padding: 40px;
+    color: $white;
+}

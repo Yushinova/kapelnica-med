@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>АкваМед - Клиника капельниц</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -96,7 +96,7 @@
                     </ul>
                 </nav>
                 <div class="grid-row-right">
-                   <button class="btn-appointment">Записаться</button>
+                   <button class="btn-appointment" id="appointment">Записаться</button>
                    <button class="btn-home-iv">Капельница на дому</button>
                 </div>
 
@@ -104,6 +104,16 @@
             
        </div>
     </header>
+    <div class="popup-overlay" id="popupOverlay" style="display: none;">
+        <div class="popup">
+            <button class="popup-close" id="closePopupBtn">✕</button>
+            <div class="popup-content">
+                <!-- Здесь будет форма -->
+                <h2>Записаться на приём</h2>
+                <p>Форма будет добавлена позже</p>
+            </div>
+        </div>
+    </div>
 <script src="js/main.js"></script>
 </body>
 </html>

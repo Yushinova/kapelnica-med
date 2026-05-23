@@ -16,3 +16,21 @@ document.querySelectorAll('.menu-btn').forEach(btn => {
         this.classList.add('active');
     });
 });
+
+const openBtn = document.getElementById('appointment');
+const popupOverlay = document.getElementById('popupOverlay');
+const closeBtn = document.getElementById('closePopupBtn');
+
+function openPopup(){
+    popupOverlay.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    console.log('popup');
+}
+
+function closePopup(){
+    popupOverlay.style.display = 'none';
+    document.body.style.overflow = '';
+}
+
+popupOverlay.addEventListener('click', closePopup);
+openBtn.addEventListener('click', openPopup);
