@@ -1,0 +1,321 @@
+
+/* ========== ХЭДЕР ========== */
+.header {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    
+    width: 100%;
+    height: 172px;
+    
+    background: #FFFFFF;
+    border-bottom: 1px solid #DFEDE0;
+    
+    /* Для центрирования на экранах меньше 1920px */
+    max-width: 100%;
+}
+
+.header-div{
+    display: grid;
+    grid-template-rows: 1fr 1fr; /* Две равные по высоте строки */
+    
+    max-width: 1720px;  /* Максимальная ширина, но может быть меньше */
+    width: 95%;        /* На узких экранах занимает всю доступную ширину */
+    height: 132px;      /* Фиксированная высота */
+    padding: 0;
+    gap: 16px;
+    align-items: center; /* по умолчанию, содержимое растягивается по высоте строк */
+}
+.grid-row{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+}
+.grid-row-left{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    /* width: 1100px; */
+    height: 100%;
+}
+.grid-row-right{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+
+}
+.logo-div{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    margin-right: 20px;
+
+}
+.logo-icon {
+    flex-shrink: 0; /* Логотип не сжимается */
+}
+
+.logo-icon img {
+    width: 52.5px;
+    height: 52.5px;
+    display: block; /* Убирает лишний отступ снизу у картинки */
+}
+/* Правый блок с текстом */
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Верхняя надпись */
+.logo-title {
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    font-size: 31px;
+    font-weight: 500; /* Medium */
+    line-height: 1.2;
+    color: #007844; /* Или ваш цвет */
+}
+/* Нижняя надпись */
+.logo-subtitle {
+    font-family: 'Manrope', sans-serif;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 400; /* Regular */
+    line-height: 1.4;
+    color: #3D5B4E;
+}
+/* Подключение шрифтов */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&display=swap');
+
+.header-info {
+    display: flex;
+    border: 1px solid #EEF8EE;
+    border-radius: 16px;
+    justify-content: space-around;
+    align-items: center;
+    width: 862px;
+    height: 60px;
+
+ 
+}
+
+.info-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.info-icon {
+    width: auto;
+    height: 20px;
+    flex-shrink: 0;
+}
+.info-icon:hover{
+    filter: brightness(0) saturate(100%) invert(80%) sepia(80%) saturate(600%) hue-rotate(45deg);
+}
+.info-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-label {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;  /* Regular */
+    font-size: 14px;
+    color: #007844;
+    white-space: nowrap;
+}
+
+.info-value {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;  /* Semibold */
+    font-size: 16px;
+    color: #007844;
+    white-space: nowrap;
+}
+.divider {
+    width: 1px;
+    height: 40px;  /* высота разделителя */
+    background: #EEF8EE;
+}
+.social-div{
+    display: flex;
+    justify-content: space-around;
+    gap: 8px;
+    padding-left: 15px;
+}
+.social-button{
+    display: flex;
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    background-color: #EEF8EE;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    border: none;
+}
+.social-button:hover{
+    background-color: #007844;
+    color: #FFFFFF;
+}
+.social-button:active{
+    background-color: #007844CC;
+}
+.social-icon{
+    width: auto;
+    display: block;
+}
+.social-button:hover .social-icon {
+    filter: brightness(0) invert(1); /* делает иконку белой */
+}
+/* Основа меню */
+.menu-list {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-btn {
+    background-color: transparent;
+    border: 1px solid rgba(1, 79, 45, 0.2);
+    cursor: pointer;
+    padding: 10px 28px;
+    border-radius: 12px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #3D5B4E;
+    transition: all 0.2s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Кружок - скрыт по умолчанию */
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: white;
+    display: none;
+}
+
+/* Активная кнопка - показываем кружок */
+.menu-btn.active {
+    background-color: #78D864;
+    color: white;
+}
+
+.menu-btn.active .dot {
+    display: block;
+}
+
+/* Ховер для неактивных кнопок */
+.menu-btn:hover:not(.active) {
+    background-color: #E1F0E1;
+    border: none;
+}
+
+/* Стрелка */
+.dropdown-arrow {
+    transition: transform 0.2s;
+    margin-left: 4px;
+}
+
+/* Поворот стрелки при открытии */
+.dropdown:hover .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+/* Выпадающий список */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    box-sizing: border-box;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 500px;
+    background: white;
+    border: 1px solid #DFEDE0;
+    border-radius: 20px;
+    padding: 8px 0;
+    list-style: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s;
+    z-index: 100;
+}
+
+/* Показываем подменю при наведении */
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+}
+
+.dropdown-link {
+    display: block;
+    padding: 12px 30px;
+    color: #004728;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 18x;
+    font-family: 'Manrope', sans-serif;
+    transition: background 0.2s;
+}
+
+.dropdown-link:hover {
+    color: #007844;
+}
+.btn-appointment,
+.btn-home-iv {
+    border-radius: 12px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    padding: 12px 28px;
+}
+.btn-appointment{
+    background-color: #EEF8EE;
+    border: none;
+    margin-right: 15px;
+}
+.btn-appointment:hover{
+    background-color: #007844;
+    border: none;
+    color: #FFFFFF;
+}
+.btn-appointment:active{
+    background-color: #007844CC;
+
+}
+.btn-home-iv{
+    background-color: #007844;
+    border: none;
+    color: #FFFFFF;
+}
+.btn-home-iv:hover{
+    background-color: #78D864;
+}
+.btn-home-iv:active{
+    background-color: #78D864CC;
+}
